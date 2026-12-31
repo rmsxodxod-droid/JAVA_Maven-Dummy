@@ -22,4 +22,9 @@ public class AppTest
         App app = new App();
         assertEquals("Hello World!", app.getMessage());
     }
+
+    @Test
+    public void testModifiedComponentLabelsBothParts() {
+        assertEquals("hi=1.0, lo=5.551115123125783E-17", App.labeledParts());
+    }
 }

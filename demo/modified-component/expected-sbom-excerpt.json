@@ -1,0 +1,100 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "JAVA Maven Dummy Demo-Case002 expected inventory excerpt",
+  "documentNamespace": "https://example.org/spdx/apoapsis-demo-case002-1de0f5f4-5967-42e6-a020-858649149272",
+  "creationInfo": {
+    "created": "2026-12-31T02:22:56Z",
+    "creators": [
+      "Person: Keuntae Kim",
+      "Tool: hand-written"
+    ]
+  },
+  "comment": "hand-written excerpt, not a complete SBOM, not produced by ORT, no statement on license obligation fulfilment",
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-Dummy",
+      "name": "my-app",
+      "versionInfo": "1.0-SNAPSHOT",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/com.mycompany.app/my-app@1.0-SNAPSHOT"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Modified",
+      "name": "commons-numbers-core-example",
+      "versionInfo": "1.3-demo.1",
+      "packageFileName": "commons-numbers-core-example-1.3-demo.1.jar",
+      "downloadLocation": "NONE",
+      "filesAnalyzed": false,
+      "sourceInfo": "built locally from the upstream 1.3 sources JAR (sha256 29f2fefc97a8c5ff6e00b68d8727a4a65f2c485c8c0f2432d044746c0fa10823) with demo/modified-component/label-parts.patch; installed to the local Maven repository only",
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/org.example.apoapsis/commons-numbers-core-example@1.3-demo.1"
+        }
+      ],
+      "licenseComments": "No file-level license assessment or license obligation review was performed; no concluded license is asserted.",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "73de51185dacf20648686e63f13da2d9317e0262c04943a009c5af9a2bde81ed"
+        }
+      ],
+      "comment": "checksum refers to the locally built binary JAR, reproduced using the same Maven and JDK toolchain"
+    },
+    {
+      "SPDXID": "SPDXRef-Upstream",
+      "name": "commons-numbers-core",
+      "versionInfo": "1.3",
+      "packageFileName": "commons-numbers-core-1.3-sources.jar",
+      "downloadLocation": "https://repo1.maven.org/maven2/org/apache/commons/commons-numbers-core/1.3/commons-numbers-core-1.3-sources.jar",
+      "filesAnalyzed": false,
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "29f2fefc97a8c5ff6e00b68d8727a4a65f2c485c8c0f2432d044746c0fa10823"
+        }
+      ],
+      "licenseDeclared": "Apache-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "originator": "Organization: The Apache Software Foundation",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/org.apache.commons/commons-numbers-core@1.3?classifier=sources&type=jar"
+        }
+      ],
+      "comment": "checksum refers to the sources artifact"
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Dummy"
+    },
+    {
+      "spdxElementId": "SPDXRef-Dummy",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Modified"
+    },
+    {
+      "spdxElementId": "SPDXRef-Modified",
+      "relationshipType": "DESCENDANT_OF",
+      "relatedSpdxElement": "SPDXRef-Upstream"
+    }
+  ]
+}

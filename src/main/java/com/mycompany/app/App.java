@@ -1,5 +1,7 @@
 package com.mycompany.app;
 
+import org.apache.commons.numbers.core.DD;
+
 /**
  * Hello world!
  */
@@ -10,7 +12,15 @@ public class App {
     public App() {}
 
     public static void main(String[] args) {
-        System.out.println(MESSAGE);
+        if (args.length == 1 && "--show-parts".equals(args[0])) {
+            System.out.println(labeledParts());
+        } else {
+            System.out.println(MESSAGE);
+        }
+    }
+
+    static String labeledParts() {
+        return DD.ofProduct(0.1, 10).toLabeledString();
     }
 
     public String getMessage() {

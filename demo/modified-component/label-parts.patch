@@ -1,0 +1,16 @@
+--- a/org/apache/commons/numbers/core/DD.java
++++ b/org/apache/commons/numbers/core/DD.java
+@@ -2314,2 +2314,13 @@
+     /**
++     * Modified for the Eclipse Apoapsis #94 demo (2026-12): added toLabeledString(); numerical behaviour unchanged.
++     * Labels the high and low parts for diagnostic output.
++     * The numeric value and the existing toString format are unchanged.
++     *
++     * @return The labeled parts.
++     */
++    public String toLabeledString() {
++        return "hi=" + x + ", lo=" + xx;
++    }
++
++    /**
+      * Returns a string representation of the double-double number.
